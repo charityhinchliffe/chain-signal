@@ -160,7 +160,8 @@ const server = createServer(async (request, response) => {
   }
 
   const url = new URL(request.url ?? "/", "http://localhost");
-  const path = url.pathname.replace(/\/$/, "") || "/";
+  const requestPath = url.pathname.replace(/\/$/, "") || "/";
+  const path = requestPath.startsWith("/api/") ? requestPath.slice(4) : requestPath;
   const parts = path.split("/").filter(Boolean);
 
   try {
