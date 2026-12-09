@@ -1,5 +1,7 @@
 "use client";
 
+import { apiUrl } from "@/lib/api";
+
 export type OpenResponse =
   | { status: "opened"; body: string }
   | { status: "expired" }
@@ -13,7 +15,7 @@ export function openSignalOnce(id: string) {
   const existing = requests.get(id);
   if (existing) return existing;
 
-  const request = fetch(`/api/signals/${id}/open`, { method: "POST", cache: "no-store" })
+  const request = fetch(apiUrl(`/signals/${id}/open`), { method: "POST", cache: "no-store" })
     .then(async (response) => {
       if (!response.ok) return { status: "error" } as const;
       return (await response.json()) as OpenResponse;

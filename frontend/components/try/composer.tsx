@@ -4,7 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowIcon } from "@/components/landing/icons";
 import { SignalGlyph } from "@/components/signal-glyph";
 import { useReducedMotion } from "@/components/use-reduced-motion";
-import type { TtlChoice } from "@/lib/signals";
+import { apiUrl } from "@/lib/api";
+import type { TtlChoice } from "@/lib/ttl";
 
 const MAX_LENGTH = 2000;
 
@@ -79,7 +80,7 @@ export function Composer() {
         let status = "pending";
         for (let attempt = 0; attempt < 6 && status === "pending"; attempt += 1) {
           try {
-            const response = await fetch(`/api/signals/${signalId}/expire`, {
+            const response = await fetch(apiUrl(`/signals/${signalId}/expire`), {
               method: "POST",
               cache: "no-store",
             });
@@ -109,7 +110,7 @@ export function Composer() {
     const started = performance.now();
 
     try {
-      const response = await fetch("/api/signals", {
+      const response = await fetch(apiUrl("/signals"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ body: message, ttl }),
